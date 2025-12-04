@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manya HC Portfolio</title>
+    <!-- Font Awesome for social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Basic Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { line-height: 1.6; background-color: #000; color: #fff; scroll-behavior: smooth; }
+        a { color: #fff; text-decoration: none; }
+
+        /* Navigation */
+        nav { background-color: #111; padding: 10px 20px; position: sticky; top: 0; z-index: 1000; }
+        nav ul { list-style: none; display: flex; justify-content: center; }
+        nav ul li { margin: 0 15px; }
+        nav ul li a { color: #fff; font-weight: bold; padding: 5px 10px; transition: 0.3s; }
+        nav ul li a:hover, nav ul li a.active { background-color: #fff; color: #000; border-radius: 5px; }
+
+        /* Sections */
+        section { padding: 60px 20px; min-height: 100vh; opacity: 0; transform: translateY(50px); transition: opacity 1s ease-out, transform 1s ease-out; }
+        section.visible { opacity: 1; transform: translateY(0); }
+
+        #home { background: #111 url('https://source.unsplash.com/1600x900/?technology') no-repeat center center/cover; color: #fff; display: flex; justify-content: center; align-items: center; flex-direction: column; text-align: center; }
+        #home h1 { font-size: 50px; margin-bottom: 20px; }
+        #home p { font-size: 20px; margin-bottom: 20px; }
+
+        h2 { text-align: center; margin-bottom: 30px; font-size: 36px; }
+
+        .container { max-width: 1000px; margin: 0 auto; background-color: #111; padding: 20px; border-radius: 10px; box-shadow: 0px 0px 20px rgba(255,255,255,0.1); }
+
+        /* About Section */
+        .about-content { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+        .about-content img { width: 200px; height: 200px; border-radius: 50%; margin-right: 30px; object-fit: cover; box-shadow: 0 0 10px rgba(255,255,255,0.2); }
+        .about-content .about-text { max-width: 600px; }
+        .about-buttons a { display: inline-block; margin: 10px 10px 0 0; padding: 10px 20px; background-color: #333; color: #fff; border-radius: 5px; transition: 0.3s; }
+        .about-buttons a:hover { background-color: #555; }
+
+        /* Skills */
+        .skills { display: flex; flex-wrap: wrap; justify-content: center; }
+        .skill { background-color: #222; margin: 10px; padding: 20px; border-radius: 10px; width: 150px; text-align: center; box-shadow: 0px 0px 10px rgba(255,255,255,0.1); }
+        .skill h4 { margin-bottom: 5px; }
+
+        /* Projects */
+        .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .project { background-color: #222; padding: 20px; border-radius: 10px; text-align: center; box-shadow: 0px 0px 10px rgba(255,255,255,0.1); transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; }
+        .project:hover { transform: translateY(-5px); box-shadow: 0px 10px 20px rgba(255,255,255,0.2); }
+        .project p, .project strong { font-size: 14px; }
+
+        /* Contact Form */
+        form input, form textarea { padding: 10px; margin-bottom: 15px; border-radius: 5px; border: 1px solid #555; font-size: 16px; background-color: #111; color: #fff; }
+        form button { padding: 10px; background-color: #333; color: white; border: none; cursor: pointer; border-radius: 5px; font-size: 16px; transition: 0.3s; }
+        form button:hover { background-color: #555; }
+
+        footer { text-align: center; padding: 20px; background-color: #111; color: #fff; }
+
+        /* Social Media Bar with Icons */
+        .social-bar { position: fixed; top: 50%; right: 0; transform: translateY(-50%); display: flex; flex-direction: column; z-index: 1001; }
+        .social-bar a { display: block; margin: 5px 0; padding: 12px; background-color: #333; color: #fff; text-align: center; border-radius: 5px 0 0 5px; transition: 0.3s; font-size: 20px; }
+        .social-bar a:hover { background-color: #555; color: #fff; }
+
+        @media(max-width:768px){
+            nav ul { flex-direction: column; }
+            nav ul li { margin: 10px 0; }
+            .about-content { flex-direction: column; }
+            .about-content img { margin: 0 0 20px 0; }
+            .social-bar { top: auto; bottom: 10px; right: 50%; transform: translateX(50%); flex-direction: row; }
+            .social-bar a { border-radius: 5px; margin: 0 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#education" class="nav-link">Education</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+            <li><a href="#resume" class="nav-link">Resume</a></li>
+        </ul>
+    </nav>
+
+    <!-- Social Media Bar -->
+    <div class="social-bar">
+        <a href="https://github.com/manyahcmce-oss" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/your-profile" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:youremail@example.com" target="_blank"><i class="fas fa-envelope"></i></a>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="visible">
+        <h1>Manya HC</h1>
+        <p>Computer Science Student | Web Developer | Enthusiast</p>
+        <p>Specializing in web development and software solutions, creating interactive and responsive projects.</p>
+        <a href="#projects" class="about-buttons">View My Projects</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <img src="profile.jpg" alt="Manya HC Profile Photo">
+                <div class="about-text">
+                    <p>Hello! I am Manya HC, a 3rd-year Computer Science student. I specialize in web development and software solutions.  
+                    I have a strong foundation in HTML, CSS, JavaScript, Python, and React. I enjoy building interactive projects and learning new technologies.  
+                    I am a problem solver, quick learner, and passionate about creating innovative solutions that can make an impact.</p>
+                    <p>Hobbies: Participating in coding challenges, hackathons, exploring new tech, and reading tech blogs.</p>
+                    <div class="about-buttons">
+                        <a href="ManyaHC_Resume.pdf" download>Download Resume</a>
+                        <a href="https://www.linkedin.com/in/manya-hc-3490752bb?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2>My Skills</h2>
+            <div class="skills">
+                <div class="skill"><h4>HTML/CSS</h4><p>Advanced</p></div>
+                <div class="skill"><h4>JavaScript</h4><p>Advanced</p></div>
+                <div class="skill"><h4>Python</h4><p>Intermediate</p></div>
+                <div class="skill"><h4>React</h4><p>Intermediate</p></div>
+                <div class="skill"><h4>Git & GitHub</h4><p>Intermediate</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2>My Projects</h2>
+            <div class="projects">
+                <div class="project" onclick="window.open('https://github.com/yourusername/projectA','_blank')">
+                    <h3>Portfolio Website</h3>
+                    <p>A responsive portfolio website built with HTML, CSS, and JavaScript to showcase my projects and skills.</p>
+                    <p><strong>Technologies:</strong> HTML, CSS, JavaScript</p>
+                </div>
+                <div class="project" onclick="window.open('https://github.com/yourusername/projectB','_blank')">
+                    <h3>Smart Door Lock System</h3>
+                    <p>An advanced locking system controlled via smartphone, RFID, biometric sensors, and IoT.</p>
+                    <p><strong>Technologies:</strong> React, JavaScript</p>
+                </div>
+                <div class="project" onclick="window.open('https://github.com/manyahcmce-oss','_blank')">
+                    <h3>Weather App</h3>
+                    <p>Fetches real-time weather data for any location using API integration.</p>
+                    <p><strong>Technologies:</strong> HTML, CSS, JavaScript, API</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <h2>Education</h2>
+            <p><strong>Degree:</strong> B.Sc Computer Science</p>
+            <p><strong>Institution:</strong> XYZ College</p>
+            <p><strong>Year / Semester:</strong> 3rd Year, 5th Semester</p>
+            <p><strong>Relevant Coursework:</strong> Data Structures, Web Development, Database Management, Operating Systems</p>
+            <p><strong>Achievements:</strong> Participated in coding competitions, hackathons, and workshops</p>
+        </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume">
+        <div class="container">
+            <h2>Resume</h2>
+            <p>You can download or view my resume below:</p>
+            <a href="ManyaHC_Resume.pdf" download class="about-buttons">Download Resume</a>
+            <iframe src="ManyaHC_Resume.pdf" width="100%" height="600px" style="border:none;"></iframe>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>Contact Me</h2>
+            <p>You can reach me via email or LinkedIn, or send me a message using the form below.</p>
+            <p><strong>Email:</strong> youremail@example.com</p>
+            <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/your-profile" target="_blank">View Profile</a></p>
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="5" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 Manya HC | All Rights Reserved
+    </footer>
+
+    <script>
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 70;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+                if (pageYOffset + window.innerHeight > section.offsetTop + 100) {
+                    section.classList.add('visible');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
